@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT</title>
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+</head>
+
+<body class="bg-gray-800">
+    <form action="/submit" method="post" class="pt-20 mr-64">
+        <div class="relative w-full flex items-center justify-center card">
+            <div class="absolute top-16 left-0 w-full flex items-center justify-between px-20 gap-40">
+                <div class="">
+                    <div class="flex items-center justify-between mb-12">
+                        <a class="text-5xl font-bold text-blue-600" href="/">Maths</a>
+                        <div class="flex flex-col items-center">
+                            <p id="timer" class="text-purple-500 font-extrabold text-2xl">02:00:00</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-around mb-6">
+                        <a class="text-xl font-bold text-white rounded-xl p-3 bg-blue-600" href="/admin">Chemistry</a>
+                        <a class="text-xl font-bold text-white rounded-xl p-3 bg-blue-600" href="/engcbt">English</a>
+                        <a class="text-xl font-bold text-white rounded-xl p-3 bg-blue-600" href="/phy">Physics</a>
+                    </div>
+                    <% questions.forEach((q, index)=> { %>
+                        <% if (index===currentIndex) { %>
+                            <div>
+                                <div class="flex items-start">
+                                    <span class="text-2xl bg-blue-600 p-4 mr-4 rounded-full font-extrabold">
+                                        <%= currentIndex + 1 %>
+                                    </span>
+
+                                    <input type="hidden" name="currentIndex" value="<%= currentIndex %>">
+                                    <div class="text-start text-blue-600 text-xl font-bold">
+                                        <p class="questions">
+                                            <%= q.question %>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <% ['optionA', 'optionB' , 'optionC' , 'optionD' ].forEach(option=> { %>
+                                    <label class="mb-3 flex cursor-pointer text-white items-center gap-3">
+                                        <input type="radio" name="answers[<%= q.id %>]" value="<%= q[option] %>"
+                                            <%=savedAnswers?.[q.id]===q[option] ? 'checked' : '' %>
+                                        >
+                                        <span>
+                                            <%= q[option] %>
+                                        </span>
+                                    </label>
+                                    <% }); %>
+                            </div>
+                            <% } %>
+                                <% }); %>
+                                    <div>
+                                        <button type="submit" formaction="/prev" formmethod="POST"
+                                            class="prev w-[40%] bg-red-600 px-6 py-3 rounded-xl text-white">PREV</button>
+                                        <button type="submit" formaction="/next" formmethod="POST"
+                                            class="next w-[40%] bg-green-600 px-6 py-3 rounded-xl text-white">NEXT</button>
+                                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="bg-white rounded-full py-5 px-2">
+                        <i class="fa-solid fa-user fa-8x"></i>
+                    </div>
+                    <div>
+                        <p class="text-black text-2xl mt-12 font-bold flex flex-col items-center">REG. NUMBER:
+                            <br><span class="text-4xl text-white"><%= user.reg %></span>
+                        </p>
+                    </div>
+                    <div class="flex w-full justify-center">
+                        <button formaction="/submit" formmethod="POST"
+                            class="submit bg-blu6text-blue-600 py-3 px-16 rounded-xl font-bold text-white mt-4">SUBMIT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        let time = 2 * 60 * 60; // 2 hours in seconds
+
+        const timer = document.getElementById("timer");
+
+        const interval = setInterval(() => {
+            let hours = Math.floor(time / 3600);
+            let minutes = Math.floor((time % 3600) / 60);
+            let seconds = time % 60;
+
+            timer.textContent =
+                String(hours).padStart(2, "0") + ":" +
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+
+            if (time === 0) {
+                clearInterval(interval);
+                alert("Time is up!");
+            }
+
+            time--;
+        }, 1000);
+    </script>
+</body>
+
+</html>

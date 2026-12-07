@@ -1,0 +1,66 @@
+<div class="search-container bg-blsck">
+    <input type="text" id="search" placeholder="Search...">
+    <a href="" class="bg-blue-800">Search</a>
+    <div id="suggestions"></div>
+</div>
+
+<script>
+    const searchBtn = document.querySelector('.search-btn');
+    // Your links
+    const links = [
+        {
+            title: "Google",
+            url: "https://google.com"
+        },
+        {
+            title: "Facebook",
+            url: "https://facebook.com"
+        },
+        {
+            title: "YouTube",
+            url: "https://youtube.com"
+        },
+        {
+            title: "GitHub",
+            url: "https://github.com"
+        },
+        {
+            title: "ChatGPT",
+            url: "https://chatgpt.com"
+        }
+    ];
+
+    const input = document.querySelector("#search");
+    const suggestions = document.querySelector("#suggestions");
+
+    input.addEventListener("input", () => {
+
+        const query = input.value.toLowerCase().trim();
+
+        // Clear previous suggestions
+        suggestions.innerHTML = "";
+
+        // Find matching links
+        const results = links.filter(link =>
+            link.title.toLowerCase().includes(query)
+        );
+
+        // Display results
+        results.forEach(link => {
+
+            const item = document.querySelector("a");
+
+            item.href = link.url;
+            item.target = "_blank";
+
+            suggestions.appendChild(item);
+            
+        });
+    });
+
+    searchBtn.addEventListener('click', () => {
+        let link = input.value.trim(); 
+        window.open(link, "_blank");
+        console.log(link.url)
+    });
+</script>

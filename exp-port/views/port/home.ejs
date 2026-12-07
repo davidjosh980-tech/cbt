@@ -1,0 +1,91 @@
+<%- include('../partials/nav') %>
+<div class="bg-linear-to-bl from-blue-800 via-black to-blue-900 relative">
+    <div class="flex items-center justify-around pt-32">
+        <img src="media/logo.png" class="scale-130" class="col-5">
+        <p class="text-8xl sm:text-6xl font-extrabold text-blue-700 ml-12">JoshuaDavid</p>
+    </div>
+    <div class="reveal opacity-0 translate-x-20 transition-all duration-1000 ease-out flex items-start justify-center py-20">
+        <div class="text-center text-white">
+            <h1 class="text-8xl font-black mt-20 mb-4 mx-12">Welcome to My Portfolio</h1>
+            <p class="text-xl mb-8">Explore my projects, services, and more.</p>
+            <div class="flex items-center justify-center gap-12">
+                <a href="/services/" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 text-2xl px-12 rounded">View uufxfghjmy Works</a>
+                <a href="/about/" class="border border-blue-600 hover:bg-blue-700 hover:text-white text-blue-600 font-bold py-2 text-2xl px-12 rounded">Contact Me</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="reveal opacity-0 translate-x-20 transition-all duration-1000 ease-out flex items-center">
+        <img src="media/mee.png" class="" alt="">
+        <div class="flex flex-col items-start justify-center text-white font-bold absolute bottom-12 pl-[32%] gap-8">
+            <div class="flex items-center justify-center">
+                <div class="bg-white text-blue-900 rounded-full p-3">
+                    <i class="fab fa-3x fa-whatsapp"></i>
+                </div>
+                <p class="flex text-3xl"> WhatsApp: 09068359935</p>
+            </div>
+            <div class="flex items-center justify-center">
+                <div class="bg-white text-blue-900 rounded-full p-3">
+                    <i class="fab fa-3x fa-google"></i>
+                </div>
+                <p class="flex text-3xl items-center">Email: ilovesanaafr@gmail.com</p>
+            </div>
+            <div class="flex items-center justify-center">
+                <div class="bg-white text-blue-900 rounded-full p-3">
+                    <i class="fab fa-3x fa-discord"></i>
+                </div>
+                <p>Dis text-3xlcord: rickyxr_08</p>
+            </div>
+            <div class="flex items-center">
+                <div class="bg-white text-blue-900 rounded-full p-3">
+                    <i class="fab fa-3x fa-tiktok"></i>
+                </div>
+                <p>TikTok: tik text-3xltok.com/@ricky08</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="position: relative;" class="reveal opacity-0 translate-y-20 transition-all duration-1000 ease-out flex text-7xl font-extrabold my-40">
+        <img src="{% static 'media/gpt.png' %}" class="w-[60%] mx-auto" alt="Logo">
+        <div style="position: absolute; top: 24%; left: 24%;" class="">
+            <p class="text-center text-blue-600">
+                Available for
+            </p>
+            <ul class="text-xl text-white flex flex-col gap-8 font-bold text-center">
+                <li>Web Programming training and Mentoring</li>
+                <li>DevOps Engineering</li>
+                <li>Full-Stack Web programming</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="reveal opacity-0 translate-y-20 text-6xl font-extrabold transition-all duration-1000 ease-out flex items-center justify-center my-12">
+        <div>
+            <p class="text-center text-8xl text-blue-600">
+                Available for
+                <div class="text-2xl font-bold text-white lg:flex-row text-center flex sm:flex-col sm:gap-8 items-center w-screen justify-around py-8">
+                    <div class="border flex flex-col items-center justify-center rounded-xl shadow-lg text-3xl w-72 py-6"><i class="fa-solid fa-2x fa-user-plus pb-6"></i> Coaching <p class="font-light text-base">We offer coaching and tutorial classes.</p></div>
+                    <div class="border flex flex-col items-center justify-center rounded-xl shadow-lg text-3xl w-72 py-6"><i class="fa-solid fa-2x pb-6 fa-laptop"></i>Web programming <p class="font-light text-base">We design and build beautiful and secure webpages</p></div>
+                    <div class="border flex flex-col items-center justify-center rounded-xl shadow-lg text-3xl w-72 py-6"><i class="fa-solid fa-2x pb-6 fa-computer"></i>Software Design <p class="font-light text-base">Develop softwares ranging from apps and more</p></div>
+                </div>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const elements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('opacity-0', 'translate-y-20', 'translate-x-20');
+                entry.target.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
+            }
+        })
+    }, {threshold: 0.2});
+
+    elements.forEach(element => {
+        observer.observe(element)
+    });
+</script>

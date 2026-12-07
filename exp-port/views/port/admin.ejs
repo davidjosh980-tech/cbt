@@ -1,0 +1,26 @@
+<%- include('../partials/nav') %>
+
+<form action="/admin/uploads" method="POST" class="py-20" enctype="multipart/form-data">
+    <input 
+        type="text" 
+        name="title" 
+        required class="border"
+        placeholder="title"
+    >
+    <input 
+        type="file" 
+        name="image" 
+        accept="image/*"
+        required class="border"
+        placeholder=""
+    >
+    <input 
+        type="text" 
+        name="links" 
+        required class="border"
+        placeholder="link"
+    >
+    <button type="submit">
+        UPLOAD
+    </button>
+</form>

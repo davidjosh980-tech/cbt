@@ -1,0 +1,54 @@
+<%- include('../partials/nav') %>
+<div class="bg-linear-to-bl from-blue-800 via-black to-blue-900 text-white py-4">
+    <div class="flex items-center justify-around pt-12">
+        <img src="/media/logo.png" class="scale-130" class="col-5">
+        <p class="text-8xl sm:text-6xl font-extrabold text-blue-700 ml-12">JoshuaDavid</p>
+    </div>
+
+    <div class="flex flex-col gap-6">
+        <div class="rounded-tr-2xl rounded-bl-2xl bg-white flex items-center ml-4 mr-56 p-2">
+            <img src="/media/work.png" class="object-cover h-64" alt="">
+            <div class="flex flex-col pl-[6%]">
+                <p class="text-black w-[90%] text-3xl lg:text-6xl font-semibold py-3">Cloned Opay Page</p>
+                <a href="{% static '/media/h1.jpg' %}" target="_blank" class="rounded-2xl w-20 py-2 bg-blue-800 text-white flex items-center justify-center lg:text-4xl lg:px-36">View</a>
+            </div>
+        </div>
+
+        <div class="rounded-tr-2xl rounded-bl-2xl bg-white flex items-center ml-56 mr-4 p-2">
+            <img src="/media/work2.png" class="object-cover h-64" alt="">
+            <div class="flex flex-col pl-[6%]">
+                <p class="text-black w-[90%] text-3xl lg:text-6xl font-semibold py-3">Well-designed Hotel app</p>
+                <a href="{% static '/media/h1.jpg' %}" target="_blank" class="rounded-2xl w-20 py-2 bg-blue-800 text-white flex items-center justify-center lg:text-4xl lg:px-36">View</a>
+            </div>
+        </div>
+
+        <div class="rounded-tr-2xl rounded-bl-2xl bg-white flex items-center ml-4 mr-56 p-2">
+            <img src="/media/work3.jpg" class="object-cover h-64" alt="">
+            <div class="flex flex-col pl-[6%]">
+                <p class="text-black w-[90%] text-3xl lg:text-6xl font-semibold py-3">Logo-design Website</p>
+                <a href="{% static '/media/h1.jpg' %}" target="_blank" class="rounded-2xl w-20 py-2 bg-blue-800 text-white flex items-center justify-center lg:text-4xl lg:px-36">View</a>
+            </div>
+        </div>
+
+        <div class="rounded-tr-2xl rounded-bl-2xl bg-white flex items-center ml-56 mr-4 p-2">
+            <img src="/media/work4.png" class="object-cover h-64" alt="">
+            <div class="flex flex-col pl-[6%]">
+                <p class="text-black w-[90%] text-3xl lg:text-6xl font-semibold py-3">Colorful Logo Design</p>
+                <a href="{% static 'media/h1.jpg' %}" target="_blank" class="rounded-2xl w-20 py-2 bg-blue-800 text-white flex items-center justify-center lg:text-4xl lg:px-36">View</a>
+            </div>
+        </div>
+
+        <div class="rounded-tr-2xl rounded-bl-2xl bg-white flex items-center ml-4 mr-56 p-2">
+            <img src="/media/work8.jpg" class="object-cover h-64" alt="">
+            <div class="flex flex-col pl-[6%]">
+                <p class="text-black w-[90%] text-3xl font-semibold pt-3">This Portfolio Website</p>
+                <a href="{% static 'media/h5.jpg' %}" target="_blank" class="rounded-2xl w-20 py-2 bg-blue-800 text-white flex items-center justify-center">View</a>
+            </div>
+        </div>
+        <% uploads.forEach((project, index) => { %>
+            <div class="<%= index % 2 === 0 ? 'ml-4 mr-56' : 'ml-56 mr-4' %>">
+                <%- include('../partials/card', { project }) %>
+            </div>
+        <% }) %>
+    </div>
+</div>

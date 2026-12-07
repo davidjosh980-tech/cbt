@@ -1,0 +1,18 @@
+# Quiz Results
+<a href="/sub" class="next w-[40%] bg-green-600 px-6 py-3 rounded-xl text-white">NEXT</a>
+
+<h1>Your score: <%= score %> / <%= total %></h1>
+
+<% results.forEach((r, index) => { %>
+  <div>
+    <h3><%= index + 1 %>. <%= r.question %></h3>
+
+    <p>Your answer: <%= r.selectedAnswer ?? 'Not answered' %></p>
+
+    <p>Correct answer: <%= r.correctAnswer %></p>
+
+    <p><%= r.isCorrect ? 'Correct!' : 'Incorrect' %></p>
+  </div>
+<% }); %>
+
+<a href="/">Try again</a>

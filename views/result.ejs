@@ -1,0 +1,18 @@
+# Quiz Results
+
+<%= totalScore %> <br>
+<h1>Your score: <%= score %> / <%= total %></h1>
+
+<% results.forEach((r, index) => { %>
+  <div>
+    <h3><%= index + 1 %>. <%= r.question %></h3>
+
+    <p>Your answer: <%= r.selectedAnswer ?? 'Not answered' %></p>
+
+    <p>Correct answer: <%= r.correctAnswer %></p>
+
+    <p><%= r.isCorrect ? 'Correct!' : 'Incorrect' %></p>
+  </div>
+<% }); %>
+
+<a href="/">Try again</a>
