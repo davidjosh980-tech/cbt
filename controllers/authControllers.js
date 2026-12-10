@@ -33,8 +33,8 @@ export const login = async (req, res) => {
                     return res.status(500).send('Could not save session');
                 }
 
-                return res.redirect('/');
             });
+            return res.redirect('/');
         }
     } catch (error) {
         console.log(error);
