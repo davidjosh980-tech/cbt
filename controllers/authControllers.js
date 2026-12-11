@@ -1,3 +1,9 @@
+import pool from '../config/db.js';
+
+export const log = (req, res) => {
+    res.render('log');
+};
+
 
 export const login = async (req, res) => {
     try {
