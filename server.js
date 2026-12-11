@@ -1,4 +1,4 @@
-import 'dotenv/config';
+
 import express from 'express';
 import appRouter from './routes/appRoutes.js';
 import authRouter from './routes/authRoutes.js';
