@@ -6,14 +6,21 @@ import dotenv from 'dotenv';
 import session from 'express-session';
 
 dotenv.config();
+
 const app = express();
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
+
+// Trust Render's reverse proxy
+app.set('trust proxy', 1);
 
 app.use(express.json());
-app.set('view engine', 'ejs');
-app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
+
+app.set('view engine', 'ejs');
+
+app.use(express.static('public'));
+
 app.use(
     '/vendor/fontawesome',
     express.static('node_modules/@fortawesome/fontawesome-free')
@@ -36,5 +43,5 @@ app.use('/', appRouter);
 app.use('/auth', authRouter);
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port http://localhost:${PORT}`);
+    console.log(`Server is running on port ${PORT}`);
 });
